@@ -125,3 +125,22 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes hero-image-drift {
+  from {
+    transform: scale(1.025) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.075) translate3d(0, -0.8%, 0);
+  }
+}
+
+.hero-image-drift {
+  animation: hero-image-drift 11s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-drift {
+    animation: none;
+  }
+}

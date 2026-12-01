@@ -1,17 +1,80 @@
+import { useEffect, useState } from "react";
 import { Sparkles } from "lucide-react";
-import heroImage from "@/assets/hero-space.jpg";
+import nebula from "@/assets/almavue-nebula.webp.asset.json";
+import galaxy from "@/assets/almavue-galaxy.webp.asset.json";
+import earth from "@/assets/almavue-earth.webp.asset.json";
+import teamCall from "@/assets/almavue-team-call.webp.asset.json";
+import classroom from "@/assets/almavue-classroom.webp.asset.json";
+
+const heroImages = [
+  { src: nebula.url, alt: "A vivid nebula in deep space" },
+  { src: galaxy.url, alt: "A luminous spiral galaxy" },
+  { src: earth.url, alt: "Earth viewed from space" },
+  { src: teamCall.url, alt: "Almavue team members on a video call" },
+  { src: classroom.url, alt: "A teacher speaking with students in a classroom" },
+];
+
+const HOLD_DURATION = 5800;
+const FADE_DURATION = 1800;
 
 const Hero = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [nextIndex, setNextIndex] = useState(1);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    let holdTimeout = 0;
+    let fadeTimeout = 0;
+    let isCancelled = false;
+
+    const scheduleTransition = () => {
+      holdTimeout = window.setTimeout(() => {
+        setIsFading(true);
+        fadeTimeout = window.setTimeout(() => {
+          if (isCancelled) return;
+
+          setCurrentIndex((index) => (index + 1) % heroImages.length);
+          setNextIndex((index) => (index + 1) % heroImages.length);
+          setIsFading(false);
+          scheduleTransition();
+        }, FADE_DURATION);
+      }, HOLD_DURATION);
+    };
+
+    scheduleTransition();
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(holdTimeout);
+      window.clearTimeout(fadeTimeout);
+    };
+  }, []);
+
   return (
     <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img 
-          src={heroImage} 
-          alt="Futuristic space technology"
-          className="w-full h-full object-cover opacity-40"
+      {/* Two layers allow the next photo to load before its crossfade. */}
+      <div className="absolute inset-0 overflow-hidden bg-background" aria-hidden="true">
+        <img
+          key={currentIndex}
+          src={heroImages[currentIndex].src}
+          alt=""
+          loading="eager"
+          decoding="async"
+          className={`hero-image-drift absolute inset-0 h-full w-full object-cover transition-opacity duration-[1800ms] ease-in-out ${
+            isFading ? "opacity-0" : "opacity-100"
+          }`}
         />
-        <div className="absolute inset-0 bg-gradient-hero" />
+        <img
+          key={nextIndex}
+          src={heroImages[nextIndex].src}
+          alt=""
+          loading="eager"
+          decoding="async"
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1800ms] ease-in-out ${
+            isFading ? "hero-image-drift opacity-100" : "opacity-0"
+          }`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/45 to-background/80" />
       </div>
 
       {/* Animated background elements */}
@@ -44,18 +107,18 @@ const Hero = () => {
  Almavue is a technology company creating digital experiences that advance education, improve wellbeing, inspire exploration, and deliver meaningful solutions for communities worldwide.          </p>
 
           {/* Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+          <div className="grid grid-cols-3 gap-3 md:gap-8 mt-10 md:mt-12">
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-accent mb-2">30+</div>
-              <div className="text-silver">Global Experts</div>
+              <div className="text-silver text-xs sm:text-sm md:text-base">Global Experts</div>
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-electric mb-2">7+</div>
-              <div className="text-silver">Foucs Areas</div>
+              <div className="text-silver text-xs sm:text-sm md:text-base">Foucs Areas</div>
             </div>
             <div className="text-center">
               <div className="text-3xl md:text-4xl font-bold text-accent mb-2">10+</div>
-              <div className="text-silver">Countries Reached</div>
+              <div className="text-silver text-xs sm:text-sm md:text-base">Countries Reached</div>
             </div>
           </div>
         </div>
