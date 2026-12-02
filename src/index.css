@@ -139,8 +139,16 @@ All colors MUST be HSL.
   animation: hero-image-drift 11s ease-out both;
 }
 
+.hero-image-crossfade {
+  transition: opacity 1.8s ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-image-drift {
     animation: none;
+  }
+
+  .hero-image-crossfade {
+    transition-duration: 0s;
   }
 }
