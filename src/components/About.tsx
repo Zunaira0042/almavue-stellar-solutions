@@ -1,13 +1,24 @@
 import { Card, CardContent } from "@/components/ui/card";
-import MissionFocusCard from "@/components/MissionFocusCard";
-import nebula from "@/assets/almavue-nebula.webp.asset.json";
-import galaxy from "@/assets/almavue-galaxy.webp.asset.json";
-import earth from "@/assets/almavue-earth.webp.asset.json";
-import teamCall from "@/assets/almavue-team-call.webp.asset.json";
-import classroom from "@/assets/almavue-classroom.webp.asset.json";
-import wellbeingSessionOne from "@/assets/mission/wellbeing-session-1.webp";
-import wellbeingSessionTwo from "@/assets/mission/wellbeing-session-2.webp";
-import workshopImage from "@/assets/mission/4.png";
+
+
+import { useEffect, useState } from "react";
+
+import vr1 from "@/assets/mission/vr/1.png";
+import vr2 from "@/assets/mission/vr/2.png";
+import vr3 from "@/assets/mission/vr/3.png";
+import vr4 from "@/assets/mission/vr/4.png";
+
+import edu1 from "@/assets/mission/education/1.png";
+import edu2 from "@/assets/mission/education/2.png";
+import edu3 from "@/assets/mission/education/3.png";
+import edu4 from "@/assets/mission/education/4.png";
+
+import well1 from "@/assets/mission/wellbeing/1.png";
+import well2 from "@/assets/mission/wellbeing/2.png";
+import well3 from "@/assets/mission/wellbeing/3.png";
+import well4 from "@/assets/mission/wellbeing/4.png";
+
+
 import cfoImage from "@/assets/team-cfo.png";
 import chroImage from "@/assets/team-chro.png";
 import ctoImage from "@/assets/team-cto.png";
@@ -27,53 +38,88 @@ import laibaImage from "@/assets/Laiba.png";
 import amandaImage from "@/assets/Amanda.png";
 
 
+const MissionImageCarousel = ({ images }: { images: string[] }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [nextIndex, setNextIndex] = useState(1);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    const HOLD_DURATION = 5800;
+    const FADE_DURATION = 1800;
+
+    let holdTimeout: number;
+    let fadeTimeout: number;
+    let isCancelled = false;
+
+    const scheduleTransition = () => {
+      holdTimeout = window.setTimeout(() => {
+        if (isCancelled) return;
+
+        setIsFading(true);
+
+        fadeTimeout = window.setTimeout(() => {
+          if (isCancelled) return;
+
+          setCurrentIndex((index) => (index + 1) % images.length);
+          setNextIndex((index) => (index + 1) % images.length);
+          setIsFading(false);
+
+          scheduleTransition();
+        }, FADE_DURATION);
+      }, HOLD_DURATION);
+    };
+
+    scheduleTransition();
+
+    return () => {
+      isCancelled = true;
+      window.clearTimeout(holdTimeout);
+      window.clearTimeout(fadeTimeout);
+    };
+  }, [images.length]);
+
+  return (
+    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-muted">
+      <img
+        src={images[currentIndex]}
+        alt=""
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1800ms] ease-in-out ${
+          isFading ? "opacity-0" : "opacity-100"
+        }`}
+      />
+
+      <img
+        src={images[nextIndex]}
+        alt=""
+        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[1800ms] ease-in-out ${
+          isFading ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </div>
+  );
+};
 
 const About = () => {
-  const focusAreas = [
-    {
-      title: "Technology & Space Exploration",
-      description:
-        "Developing immersive digital experiences and exploring emerging technologies through educational and interactive solutions.",
-      images: [
-        { src: nebula.url, alt: "A colorful nebula in a deep starfield" },
-        { src: galaxy.url, alt: "A luminous spiral galaxy surrounded by stars" },
-      ],
-    },
-    {
-      title: "Wellbeing & Social Impact",
-      description:
-        "Promoting mental wellbeing, human development, and meaningful engagement through initiatives and community activities.",
-      images: [
-        {
-          src: wellbeingSessionOne,
-          alt: "Participants joining a youth wellbeing discussion online",
-        },
-        {
-          src: wellbeingSessionTwo,
-          alt: "International participants sharing a virtual wellbeing session",
-        },
-      ],
-    },
-    {
-      title: "Education & Research",
-      description:
-        "Advancing learning through educational technology, university engagement, workshops, and research.",
-      images: [
-        { src: classroom.url, alt: "A teacher leading an online lesson for a classroom" },
-        { src: workshopImage, alt: "An Almavue workshop with a presenter and audience" },
-      ],
-    },
-    {
-      title: "Global Collaboration",
-      description:
-        "Working with international experts, educators, researchers, institutions, and organizations to create meaningful impact.",
-      images: [
-        { src: teamCall.url, alt: "Almavue collaborators meeting by video call" },
-        { src: earth.url, alt: "Earth viewed from space" },
-      ],
-    },
-  ];
-
+const missionAreas = [
+  {
+    title: "Immersive Technology & VR",
+    description:
+      "Creating immersive experiences that bring ideas to life through virtual reality, exploration and interactive technology.",
+    images: [vr1, vr2, vr3, vr4],
+  },
+  {
+    title: "Education & Knowledge Exchange",
+    description:
+      "Connecting learners and institutions through educational sessions, workshops and knowledge-sharing initiatives.",
+    images: [edu1, edu2, edu3, edu4],
+  },
+  {
+    title: "Mental Wellbeing & Social Impact",
+    description:
+      "Promoting mental wellbeing and community awareness through MindCare and initiatives that support individuals and communities.",
+    images: [well1, well2, well3, well4],
+  },
+];
   const team = [
 {
     name: "Shagufta Naz",
@@ -194,28 +240,37 @@ const About = () => {
     <section id="about" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Mission Statement */}
-        <div className="mb-14 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-end">
-          <h2 className="text-4xl font-bold md:text-5xl">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Our{" "}
             <span className="bg-gradient-accent bg-clip-text text-transparent">
               Mission
             </span>
           </h2>
-          <p className="max-w-3xl text-lg leading-relaxed text-foreground/80 md:text-xl">
-            At Almavue, we're committed to developing innovative technology that empowers people, advances education, promotes wellbeing, and transforms ideas into meaningful solutions with lasting impact.
+          <p className="text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
+At Almavue, we're committed to developing innovative technology that empowers people, advances education, promotes wellbeing, and transforms ideas into meaningful solutions with lasting impact.
           </p>
         </div>
 
-        <div className="mb-24 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
-          {focusAreas.map((area) => (
-            <MissionFocusCard
-              key={area.title}
-              title={area.title}
-              description={area.description}
-              images={area.images}
-            />
-          ))}
-        </div>
+
+{/* Mission Areas */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+  {missionAreas.map((area, index) => (
+    <div key={index} className="group">
+      <div className="overflow-hidden rounded-2xl mb-5 shadow-card">
+        <MissionImageCarousel images={area.images} />
+      </div>
+
+      <h3 className="text-xl font-semibold mb-3 text-foreground">
+        {area.title}
+      </h3>
+
+      <p className="text-sm md:text-base text-foreground/70 leading-relaxed">
+        {area.description}
+      </p>
+    </div>
+  ))}
+</div>
 
         {/* Team Section */}
         <div className="text-center mb-12">
