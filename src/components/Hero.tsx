@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import nebula from "@/assets/almavue-nebula.webp.asset.json";
-import galaxy from "@/assets/almavue-galaxy.webp.asset.json";
-import earth from "@/assets/almavue-earth.webp.asset.json";
-import teamCall from "@/assets/almavue-team-call.webp.asset.json";
-import classroom from "@/assets/almavue-classroom.webp.asset.json";
+import nebula from "@/assets/hero/1.png";
+import galaxy from "@/assets/hero/2.png";
+import earth from "@/assets/hero/3.png";
+import teamCall from "@/assets/hero/4.png";
+import classroom from "@/assets/hero/5.png";
 
-const heroImages = [nebula.url, galaxy.url, earth.url, teamCall.url, classroom.url];
+const heroImages = [nebula, galaxy, earth, teamCall, classroom];
 
 const HOLD_DURATION = 5800;
 const FADE_DURATION = 1800;
