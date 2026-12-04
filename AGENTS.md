@@ -1,0 +1,1 @@
+- Keep homepage Our Mission focus-area content and replaceable image arrays in `About.tsx`, with `MissionFocusCard` owning shared crossfade and reduced-motion behavior to keep each visual area consistent.

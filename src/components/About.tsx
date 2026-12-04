@@ -1,5 +1,13 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Rocket, Target, Users, Zap } from "lucide-react";
+import MissionFocusCard from "@/components/MissionFocusCard";
+import nebula from "@/assets/almavue-nebula.webp.asset.json";
+import galaxy from "@/assets/almavue-galaxy.webp.asset.json";
+import earth from "@/assets/almavue-earth.webp.asset.json";
+import teamCall from "@/assets/almavue-team-call.webp.asset.json";
+import classroom from "@/assets/almavue-classroom.webp.asset.json";
+import wellbeingSessionOne from "@/assets/mission/wellbeing-session-1.webp";
+import wellbeingSessionTwo from "@/assets/mission/wellbeing-session-2.webp";
+import workshopImage from "@/assets/mission/4.png";
 import cfoImage from "@/assets/team-cfo.png";
 import chroImage from "@/assets/team-chro.png";
 import ctoImage from "@/assets/team-cto.png";
@@ -21,32 +29,50 @@ import amandaImage from "@/assets/Amanda.png";
 
 
 const About = () => {
-  const values = [
-  {
-    icon: <Rocket className="w-8 h-8 text-accent" />,
-    title: "Purpose-Driven",
-    description:
-      "Every solution we create is designed to solve meaningful challenges and create lasting impact for people and communities."
-  },
-  {
-    icon: <Target className="w-8 h-8 text-electric" />,
-    title: "Research & Innovation",
-    description:
-      "We combine research, creativity, and emerging technologies to explore new ideas and develop forward-thinking solutions."
-  },
-  {
-    icon: <Users className="w-8 h-8 text-accent" />,
-    title: "Global Collaboration",
-    description:
-      "We work alongside experts, educators, researchers, and organizations worldwide to build technology that matters."
-  },
-  {
-    icon: <Zap className="w-8 h-8 text-electric" />,
-    title: "Human-Centered",
-    description:
-      "People are at the heart of everything we build, ensuring our technology is accessible, meaningful, and designed to improve lives."
-  }
-];
+  const focusAreas = [
+    {
+      title: "Technology & Space Exploration",
+      description:
+        "Developing immersive digital experiences and exploring emerging technologies through educational and interactive solutions.",
+      images: [
+        { src: nebula.url, alt: "A colorful nebula in a deep starfield" },
+        { src: galaxy.url, alt: "A luminous spiral galaxy surrounded by stars" },
+      ],
+    },
+    {
+      title: "Wellbeing & Social Impact",
+      description:
+        "Promoting mental wellbeing, human development, and meaningful engagement through initiatives and community activities.",
+      images: [
+        {
+          src: wellbeingSessionOne,
+          alt: "Participants joining a youth wellbeing discussion online",
+        },
+        {
+          src: wellbeingSessionTwo,
+          alt: "International participants sharing a virtual wellbeing session",
+        },
+      ],
+    },
+    {
+      title: "Education & Research",
+      description:
+        "Advancing learning through educational technology, university engagement, workshops, and research.",
+      images: [
+        { src: classroom.url, alt: "A teacher leading an online lesson for a classroom" },
+        { src: workshopImage, alt: "An Almavue workshop with a presenter and audience" },
+      ],
+    },
+    {
+      title: "Global Collaboration",
+      description:
+        "Working with international experts, educators, researchers, institutions, and organizations to create meaningful impact.",
+      images: [
+        { src: teamCall.url, alt: "Almavue collaborators meeting by video call" },
+        { src: earth.url, alt: "Earth viewed from space" },
+      ],
+    },
+  ];
 
   const team = [
 {
@@ -168,30 +194,26 @@ const About = () => {
     <section id="about" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         {/* Mission Statement */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+        <div className="mb-14 grid gap-6 md:mb-16 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-end">
+          <h2 className="text-4xl font-bold md:text-5xl">
             Our{" "}
             <span className="bg-gradient-accent bg-clip-text text-transparent">
               Mission
             </span>
           </h2>
-          <p className="text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed">
-At Almavue, we're committed to developing innovative technology that empowers people, advances education, promotes wellbeing, and transforms ideas into meaningful solutions with lasting impact.
+          <p className="max-w-3xl text-lg leading-relaxed text-foreground/80 md:text-xl">
+            At Almavue, we're committed to developing innovative technology that empowers people, advances education, promotes wellbeing, and transforms ideas into meaningful solutions with lasting impact.
           </p>
         </div>
 
-        {/* Values Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {values.map((value, index) => (
-            <Card key={index} className="bg-gradient-card border-border/50 shadow-card hover:shadow-glow/30 transition-all duration-300 group">
-              <CardContent className="p-10 text-center">
-                <div className="mb-4 flex justify-center group-hover:scale-110 transition-transform duration-300">
-                  {value.icon}
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-foreground">{value.title}</h3>
-                <p className="text-sm text-foreground/70">{value.description}</p>
-              </CardContent>
-            </Card>
+        <div className="mb-24 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-16">
+          {focusAreas.map((area) => (
+            <MissionFocusCard
+              key={area.title}
+              title={area.title}
+              description={area.description}
+              images={area.images}
+            />
           ))}
         </div>
 
