@@ -3,10 +3,10 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { useEffect, useState } from "react";
 
-import vr1 from "@/assets/mission/vr/1.PNG";
-import vr2 from "@/assets/mission/vr/2.PNG";
-import vr3 from "@/assets/mission/vr/3.PNG";
-import vr4 from "@/assets/mission/vr/4.PNG";
+import vr1 from "@/assets/mission/vr/1.png";
+import vr2 from "@/assets/mission/vr/2.png";
+import vr3 from "@/assets/mission/vr/3.png";
+import vr4 from "@/assets/mission/vr/4.png";
 
 import edu1 from "@/assets/mission/education/1.png";
 import edu2 from "@/assets/mission/education/2.png";
