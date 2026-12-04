@@ -339,6 +339,7 @@ At Almavue, we're committed to developing innovative technology that empowers pe
             </Card>
           ))}
         </div>
+       </div>
     </section>
   );
 };
