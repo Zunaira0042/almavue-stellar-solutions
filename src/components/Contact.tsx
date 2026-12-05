@@ -7,7 +7,7 @@ import { Linkedin } from "lucide-react";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 
 // Replace the form ID below with the endpoint from the Almavue Formspree form.
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mdezonvo";
 
 const contactFormSchema = z.object({
   name: z.string().trim().min(1, "Please enter your full name.").max(100, "Name must be 100 characters or fewer."),
