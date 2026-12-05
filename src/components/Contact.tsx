@@ -6,7 +6,7 @@ import { LoaderCircle, Mail, Send } from "lucide-react";
 import { Linkedin } from "lucide-react";
 import { FaFacebook, FaInstagram, FaYoutube } from "react-icons/fa";
 
-// Replace the form ID below with the endpoint from the Almavue Formspree form.
+// Formspree endpoint
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mdezonvo";
 
 const contactFormSchema = z.object({
@@ -46,14 +46,18 @@ const Contact = () => {
     event.preventDefault();
 
     const result = contactFormSchema.safeParse(values);
+
     if (!result.success) {
       const nextErrors: ContactFormErrors = {};
+
       for (const issue of result.error.issues) {
         const field = issue.path[0];
+
         if (typeof field === "string" && field in initialFormValues) {
           nextErrors[field as keyof ContactFormValues] ??= issue.message;
         }
       }
+
       setErrors(nextErrors);
       setSubmissionStatus("idle");
       setSubmissionMessage("");
@@ -114,24 +118,36 @@ const Contact = () => {
       </span>
     ) : null;
 
-  const inputClassName = "mt-2 w-full rounded-md border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const inputClassName =
+    "mt-2 w-full rounded-md border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
   return (
     <section id="contact" className="scroll-mt-20 bg-muted/30 py-20 sm:py-24">
       <div className="container mx-auto px-4">
+
+        {/* Section Heading */}
         <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
           <h2 className="mb-5 text-3xl font-bold sm:text-4xl md:text-5xl">
-            Have an Idea? <span className="bg-gradient-accent bg-clip-text text-transparent">Let&apos;s Hear From You.</span>
+            Have an Idea?{" "}
+            <span className="bg-gradient-accent bg-clip-text text-transparent">
+              Let&apos;s Hear From You.
+            </span>
           </h2>
+
           <p className="text-base leading-relaxed text-foreground/80 sm:text-lg">
-            Whether you have a question, a project proposal, an educational initiative, or an opportunity to explore, we&apos;d be happy to hear from you.
+            Whether you have a question, a project proposal, an educational initiative,
+            or an opportunity to explore, we&apos;d be happy to hear from you.
           </p>
         </div>
 
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,0.7fr)] lg:gap-16">
+        {/* Contact Form */}
+        <div className="mx-auto max-w-[800px]">
+
           <Card className="border-border/60 bg-gradient-card shadow-card">
             <CardContent className="p-5 sm:p-8">
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+
+                {/* Honeypot */}
                 <div className="absolute -left-[9999px]" aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input
@@ -139,15 +155,24 @@ const Contact = () => {
                     name="_gotcha"
                     type="text"
                     value={honeypot}
-                    onChange={(event: ChangeEvent<HTMLInputElement>) => setHoneypot(event.target.value)}
+                    onChange={(event: ChangeEvent<HTMLInputElement>) =>
+                      setHoneypot(event.target.value)
+                    }
                     tabIndex={-1}
                     autoComplete="off"
                   />
                 </div>
 
+                {/* Name and Email */}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="text-sm font-medium text-foreground">Full Name <span className="text-destructive">*</span></label>
+                    <label
+                      htmlFor="contact-name"
+                      className="text-sm font-medium text-foreground"
+                    >
+                      Full Name <span className="text-destructive">*</span>
+                    </label>
+
                     <input
                       id="contact-name"
                       name="name"
@@ -162,11 +187,18 @@ const Contact = () => {
                       className={inputClassName}
                       placeholder="Your name"
                     />
+
                     {renderError("name")}
                   </div>
 
                   <div>
-                    <label htmlFor="contact-email" className="text-sm font-medium text-foreground">Email Address <span className="text-destructive">*</span></label>
+                    <label
+                      htmlFor="contact-email"
+                      className="text-sm font-medium text-foreground"
+                    >
+                      Email Address <span className="text-destructive">*</span>
+                    </label>
+
                     <input
                       id="contact-email"
                       name="email"
@@ -181,12 +213,20 @@ const Contact = () => {
                       className={inputClassName}
                       placeholder="you@example.com"
                     />
+
                     {renderError("email")}
                   </div>
                 </div>
 
+                {/* Subject */}
                 <div>
-                  <label htmlFor="contact-subject" className="text-sm font-medium text-foreground">Subject <span className="text-muted-foreground">(optional)</span></label>
+                  <label
+                    htmlFor="contact-subject"
+                    className="text-sm font-medium text-foreground"
+                  >
+                    Subject <span className="text-muted-foreground">(optional)</span>
+                  </label>
+
                   <input
                     id="contact-subject"
                     name="subject"
@@ -199,11 +239,19 @@ const Contact = () => {
                     className={inputClassName}
                     placeholder="What is this about?"
                   />
+
                   {renderError("subject")}
                 </div>
 
+                {/* Message */}
                 <div>
-                  <label htmlFor="contact-message" className="text-sm font-medium text-foreground">Message <span className="text-destructive">*</span></label>
+                  <label
+                    htmlFor="contact-message"
+                    className="text-sm font-medium text-foreground"
+                  >
+                    Message <span className="text-destructive">*</span>
+                  </label>
+
                   <textarea
                     id="contact-message"
                     name="message"
@@ -217,49 +265,108 @@ const Contact = () => {
                     className={`${inputClassName} min-h-36 resize-y`}
                     placeholder="Tell us a little about your idea..."
                   />
+
                   {renderError("message")}
                 </div>
 
+                {/* Submit Button */}
                 <div className="flex flex-col items-start gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <Button
                     type="submit"
                     disabled={isSending}
                     className="min-w-40 bg-gradient-accent font-semibold text-background transition-all hover:shadow-glow"
                   >
-                    {isSending ? <LoaderCircle className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="mr-2 h-4 w-4" aria-hidden="true" />}
+                    {isSending ? (
+                      <LoaderCircle
+                        className="mr-2 h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Send className="mr-2 h-4 w-4" aria-hidden="true" />
+                    )}
+
                     {isSending ? "Sending..." : "Send Message"}
                   </Button>
+
                   <p
                     aria-live="polite"
                     role={submissionStatus === "error" ? "alert" : "status"}
-                    className={submissionStatus === "success" ? "text-sm text-accent" : submissionStatus === "error" ? "text-sm text-destructive" : "sr-only"}
+                    className={
+                      submissionStatus === "success"
+                        ? "text-sm text-accent"
+                        : submissionStatus === "error"
+                          ? "text-sm text-destructive"
+                          : "sr-only"
+                    }
                   >
                     {submissionMessage}
                   </p>
                 </div>
+
               </form>
             </CardContent>
           </Card>
 
-          <aside className="flex flex-col justify-center gap-10 lg:pl-2">
-            <div>
-              <h3 className="mb-3 text-xl font-semibold text-foreground">Email Us</h3>
-              <a href="mailto:contact@almavue.com" className="inline-flex items-center gap-2 text-accent transition-colors hover:text-accent/80">
-                <Mail className="h-5 w-5" aria-hidden="true" />
+          {/* Divider and Contact Links */}
+          <div className="mt-8 border-t border-border/60 pt-6">
+            <div className="flex flex-col items-center justify-between gap-5 sm:flex-row">
+
+              {/* Email */}
+              <a
+                href="mailto:contact@almavue.com"
+                className="inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-accent sm:text-base"
+              >
+                <Mail className="h-5 w-5 text-accent" aria-hidden="true" />
                 contact@almavue.com
               </a>
-            </div>
 
-            <div>
-              <h3 className="mb-4 text-xl font-semibold text-foreground">Connect With Us</h3>
-              <div className="flex flex-wrap gap-5">
-                <a href="https://www.linkedin.com/company/almavue" target="_blank" rel="noopener noreferrer" aria-label="Almavue on LinkedIn" className="text-accent transition-transform duration-300 hover:scale-110"><Linkedin size={28} /></a>
-                <a href="https://www.instagram.com/_almavue" target="_blank" rel="noopener noreferrer" aria-label="Almavue on Instagram" className="text-accent transition-transform duration-300 hover:scale-110"><FaInstagram size={28} /></a>
-                <a href="https://www.facebook.com/almavue" target="_blank" rel="noopener noreferrer" aria-label="Almavue on Facebook" className="text-accent transition-transform duration-300 hover:scale-110"><FaFacebook size={28} /></a>
-                <a href="https://www.youtube.com/@Almavue" target="_blank" rel="noopener noreferrer" aria-label="Almavue on YouTube" className="text-accent transition-transform duration-300 hover:scale-110"><FaYoutube size={28} /></a>
+              {/* Social Media Icons */}
+              <div className="flex items-center gap-6">
+
+                <a
+                  href="https://www.linkedin.com/company/almavue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Almavue on LinkedIn"
+                  className="text-accent transition-transform duration-300 hover:scale-110 hover:text-accent/80"
+                >
+                  <Linkedin size={24} />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/_almavue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Almavue on Instagram"
+                  className="text-accent transition-transform duration-300 hover:scale-110 hover:text-accent/80"
+                >
+                  <FaInstagram size={24} />
+                </a>
+
+                <a
+                  href="https://www.facebook.com/almavue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Almavue on Facebook"
+                  className="text-accent transition-transform duration-300 hover:scale-110 hover:text-accent/80"
+                >
+                  <FaFacebook size={24} />
+                </a>
+
+                <a
+                  href="https://www.youtube.com/@Almavue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Almavue on YouTube"
+                  className="text-accent transition-transform duration-300 hover:scale-110 hover:text-accent/80"
+                >
+                  <FaYoutube size={24} />
+                </a>
+
               </div>
             </div>
-          </aside>
+          </div>
+
         </div>
       </div>
     </section>
