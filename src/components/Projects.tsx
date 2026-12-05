@@ -1,59 +1,42 @@
+
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Gamepad2, Smartphone } from "lucide-react";
-import MindCareVideo from "@/assets/MCV.mp4";       // MindCare video
-import SpaceVideo from "@/assets/Space.mp4";        // SpaceX VR video
-import HauntedVideo from "@/assets/Haunted.mp4"; // Haunted Town video
+import { ExternalLink, Globe, Rocket } from "lucide-react";
+import MindCareVideo from "@/assets/MCV.mp4";
+import SpaceVideo from "@/assets/Space.mp4";
 
 const Projects = () => {
   const projects = [
     {
       id: 1,
       title: "MindCare",
-      category: "Global Wellbeing Initiative",
+      category: "Global Wellbeing & Human Development",
       description:
-        "MindCare is a global wellbeing initiative dedicated to empowering individuals, communities, educational institutions, and organizations through mental wellbeing, personal growth, and purpose-driven development. Combining expert guidance, digital technology, educational programs, and community engagement, MindCare helps create healthier, more resilient, and emotionally aware societies.",
+        "MindCare is a global initiative advancing mental wellbeing, personal growth and purposeful development. Through international programs, expert-led sessions, educational workshops and community engagement, it connects young people, professionals, institutions and organizations with opportunities for awareness, guidance and meaningful development.",
       video: MindCareVideo,
-      technologies: [
-        "Unity",
-        "WebGL",
-        "JavaScript",
-        "Firebase Cloud",
-        "AI Integration",
-        "Firestore",
-        "Zenject",
-        "Google Sign-In",
-      ],
       impact:
-        "Empowering students, professionals, communities, and organizations through wellbeing programs, expert-led initiatives, educational workshops, and accessible digital support.",
-      icon: <Smartphone className="w-6 h-6 text-accent" />,
+        "Building more informed, resilient and empowered individuals and communities through wellbeing education, professional engagement and accessible guidance.",
+      icon: <Globe className="w-6 h-6 text-accent" />,
       status: "Live",
+      buttonText: "Explore MindCare",
       link: "https://mindcare.almavue.com/",
     },
     {
       id: 2,
       title: "SpaceX VR",
-      category: "Virtual Reality",
+      category: "Immersive Space Science & Education",
       description:
-        "SpaceX VR is an immersive space exploration experience designed to inspire curiosity about the universe through interactive technology. The project explores concepts from cosmology, quantum physics, relativity, wormholes, black holes, and the fundamental nature of space and time, transforming complex scientific ideas into engaging and accessible experiences.",
+        "SpaceX VR is an educational virtual reality experience that brings the universe closer through immersive exploration. It introduces learners and space enthusiasts to planets, galaxies, nebulae and complex scientific concepts, encouraging curiosity and a deeper understanding of the cosmos.",
       video: SpaceVideo,
-      technologies: [
-        "Unity",
-        "Zenject (Dependency Injection)",
-        "Unity XR Interaction Toolkit",
-        "ScriptableObjects",
-        "SOLID Principles",
-        "Performance Optimization for VR",
-      ],
       impact:
-        "The project aims to become a platform for exploring astronomy, cosmology, quantum physics, and future scientific discoveries through immersive experiences, education, and interactive storytelling.",
-      icon: <Gamepad2 className="w-6 h-6 text-electric" />,
-      status: "Beta",
-      link: "#", // no live link
+        "Making space science and astronomy more engaging and accessible through immersive learning and exploration.",
+      icon: <Rocket className="w-6 h-6 text-electric" />,
+      status: "Live",
+      buttonText: "View on Meta Quest",
+      link: "https://www.meta.com/experiences/spacex/1399823796544934/",
     },
-    
-   ];
+  ];
 
   const getStatusBadge = (status) => {
     const statusConfig = {
@@ -61,106 +44,97 @@ const Projects = () => {
       Beta: "bg-silver/20 text-silver border-silver/30",
       Completed: "bg-accent/20 text-accent border-accent/30",
     };
-    return statusConfig[status] || statusConfig["Live"];
+
+    return statusConfig[status] || statusConfig.Live;
   };
 
   return (
     <section id="projects" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4 space-y-24">
+      <div className="container mx-auto px-4">
+
         {/* Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             Our{" "}
             <span className="bg-gradient-accent bg-clip-text text-transparent">
-              Projects
+              Projects & Initiatives
             </span>
           </h2>
-          <p className="text-xl text-foreground/80 max-w-3xl mx-auto">
-            Explore the groundbreaking innovations we've built — from global mental health platforms to immersive VR and PC experiences.
+
+          <p className="text-lg text-foreground/80 max-w-3xl mx-auto">
+            Initiatives advancing human wellbeing, education and immersive
+            experiences through meaningful innovation and global engagement.
           </p>
         </div>
 
-        {/* Projects */}
-        {projects.map((project) => (
-          <Card
-            key={project.id}
-            className="overflow-hidden border-border/40 shadow-xl hover:shadow-glow/20 transition-all duration-500 bg-gradient-to-b from-card/90 to-muted/30 max-w-5xl mx-auto"
-          >
-            <div className="flex flex-col lg:flex-row items-center">
-              {/* Video */}
-              <div className="lg:w-1/2 w-full">
-                {project.video && (
-                  <video
-                    src={project.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="none"
-                    className="w-full h-[400px] lg:h-[450px] object-cover rounded-lg"
-                  />
-                )}
+        {/* Project Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
+          {projects.map((project) => (
+            <Card
+              key={project.id}
+              className="overflow-hidden border-border/40 shadow-xl hover:shadow-glow/20 transition-all duration-500 bg-gradient-to-b from-card/90 to-muted/30 flex flex-col"
+            >
+              {/* Project Video */}
+              <div className="w-full overflow-hidden">
+                <video
+                  src={project.video}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="none"
+                  className="w-full h-64 md:h-72 object-cover"
+                />
               </div>
 
-              {/* Content */}
-              <CardContent className="lg:w-1/2 w-full p-8 lg:p-10">
-                <div className="flex items-center space-x-3 mb-3">
+              {/* Project Content */}
+              <CardContent className="p-7 lg:p-8 flex flex-col flex-1">
+
+                <div className="flex flex-wrap items-center gap-3 mb-4">
                   {project.icon}
+
                   <Badge className={getStatusBadge(project.status)}>
                     {project.status}
                   </Badge>
+
                   <Badge variant="secondary" className="text-xs">
                     {project.category}
                   </Badge>
                 </div>
 
-                <h3 className="text-3xl lg:text-4xl font-bold mb-4 text-foreground">
+                <h3 className="text-3xl font-bold mb-4 text-foreground">
                   {project.title}
                 </h3>
 
-                <p className="text-base text-foreground/80 mb-6 leading-relaxed">
+                <p className="text-base text-foreground/80 leading-relaxed mb-6">
                   {project.description}
                 </p>
 
-                <div className="mb-6">
-                  <p className="text-sm font-medium text-accent mb-2">
-                    Global Impact:
-                  </p>
-                  <p className="text-sm text-foreground/80">{project.impact}</p>
-                </div>
-
                 <div className="mb-8">
-                  <p className="text-sm font-medium text-silver mb-3">
-                    Technologies Used:
+                  <p className="text-sm font-medium text-accent mb-2">
+                    Our Impact
                   </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, index) => (
-                      <Badge
-                        key={index}
-                        variant="outline"
-                        className="text-xs border-border/50"
-                      >
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
+                  <p className="text-sm text-foreground/80 leading-relaxed">
+                    {project.impact}
+                  </p>
                 </div>
 
-                {/* Only show "View Live" for Live projects */}
-                {project.status === "Live" && (
+                <div className="mt-auto">
                   <Button
                     size="lg"
                     className="bg-gradient-accent text-background hover:shadow-glow transition-all"
-                    onClick={() => window.open(project.link, "_blank")}
+                    onClick={() => window.open(project.link, "_blank", "noopener,noreferrer")}
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    View Live
+                    {project.buttonText}
                   </Button>
-                )}
+                </div>
+
               </CardContent>
-            </div>
-          </Card>
-        ))}
+            </Card>
+          ))}
+        </div>
+
       </div>
     </section>
   );
