@@ -16,10 +16,9 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 
-import trecyPhoto from "@/assets/testimonials/trecy-ingutia.jpg";
-import japhethPhoto from "@/assets/testimonials/japheth-ambui.jpg";
-import oluPhoto from "@/assets/testimonials/oluwabukola.jpg";
-import sharoonPhoto from "@/assets/testimonials/sharoon-rayes.jpg";
+import trecyPhoto from "@/assets/testimonials/trecy.png";
+import japhethPhoto from "@/assets/testimonials/japheth.png";
+import praisePhoto from "@/assets/testimonials/praise.png";
 
 type Testimonial = {
   name: string;
@@ -41,8 +40,8 @@ const testimonials: Testimonial[] = [
     review:
       "Almavue created a meaningful space where young people felt heard, supported, and inspired. The conversations brought hope, strengthened resilience, and encouraged us to continue building safe spaces where youth can openly discuss mental health.",
     photo: trecyPhoto,
-    link: "",
-    video: "",
+    link: "https://www.linkedin.com/in/ingutia-trecy-128659224/",
+    video: "https://www.linkedin.com/feed/update/urn:li:activity:7475884274974556162/",
   },
   {
     name: "Japheth Ambui",
@@ -52,31 +51,21 @@ const testimonials: Testimonial[] = [
     review:
       "This discussion encouraged honest conversations around mental health while empowering young people with confidence, resilience, and the courage to seek support whenever they need it.",
     photo: japhethPhoto,
-    link: "",
-    video: "",
+    link: "https://www.linkedin.com/in/japheth-ombui-63955b283/",
+    video: "https://www.linkedin.com/feed/update/urn:li:activity:7475486978520821760/",
   },
   {
-    name: "Oluwabukola",
-    role: "Participant",
-    organisation: "Purpose Driven Life",
+    name: "praise",
+    role: "CEO",
+    organisation: "Mind And Body",
     rating: 5,
     review:
-      "This session helped me reflect deeply and untangle the way I approach challenges. It gave me a new perspective for understanding my life and responding to problems with greater purpose, confidence, and clarity.",
-    photo: oluPhoto,
-    link: "",
-    video: "",
+      "I truly appreciate the time, thoughts, efforts, perspective and the psychologists you brought to make this conversation happen. Your contributions helped us move beyond simply talking about mental health to exploring the real experiences and challenges young people navigate. Thank you for lending your voice and platform as well to a conversation that matters and for being part of the beginning of this initiative. It was a pleasure having you with us, and I hope we have opportunities to collaborate again.",
+    photo: praisePhoto,
+    link: "https://www.linkedin.com/in/praise-samson-259a5626a/",
+    video: "https://www.linkedin.com/feed/update/urn:li:activity:7526923758998102016/",
   },
-  {
-    name: "Sharoon Rayes",
-    role: "Participant",
-    organisation: "Purpose Driven Life",
-    rating: 5,
-    review:
-      "I loved the open discussion about living a purposeful life. Whether in marriage, parenthood, education, career, or any other path, the greatest lesson was that true purpose begins with knowing yourself first.",
-    photo: sharoonPhoto,
-    link: "",
-    video: "",
-  },
+ 
 ];
 
 const getYouTubeEmbedUrl = (url: string): string | undefined => {
