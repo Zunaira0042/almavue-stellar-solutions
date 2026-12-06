@@ -1,1 +1,2 @@
 - Keep homepage Our Mission focus-area content and replaceable image arrays in `About.tsx`, with `MissionFocusCard` owning shared crossfade and reduced-motion behavior to keep each visual area consistent.
+- Keep testimonial records in `Impact.tsx` as the single source and export them for other homepage views, so testimonial displays stay synchronized without duplicate data.

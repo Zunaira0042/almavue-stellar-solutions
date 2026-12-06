@@ -17,7 +17,7 @@ const impactPhotos = Object.entries(imageModules)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, image]) => image as string);
 
-const testimonials = [
+export const impactTestimonials = [
   {
     name: "Trecy Ingutia",
     role: "Project Manager",
@@ -485,7 +485,7 @@ const Impact = () => {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
-            {testimonials.map((testimonial) => (
+            {impactTestimonials.map((testimonial) => (
               <article
                 key={testimonial.name}
                 className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-7 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl md:p-9"
