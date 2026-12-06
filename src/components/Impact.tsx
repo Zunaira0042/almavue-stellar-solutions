@@ -1,6 +1,6 @@
 
 import { useMemo } from "react";
-import { Quote, Star, Globe2, ArrowUpRight } from "lucide-react";
+import { Globe2 } from "lucide-react";
 
 // Automatically loads every image inside src/assets/impact.
 // Add new event photos to this folder and they will appear here.
@@ -16,41 +16,6 @@ const imageModules = import.meta.glob(
 const impactPhotos = Object.entries(imageModules)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, image]) => image as string);
-
-export const impactTestimonials = [
-  {
-    name: "Trecy Ingutia",
-    role: "Project Manager",
-    organisation: "Kabila La Vijana",
-    rating: 5,
-    review:
-      "Almavue created a meaningful space where young people felt heard, supported, and inspired. The conversations brought hope, strengthened resilience, and encouraged us to continue building safe spaces where youth can openly discuss mental health.",
-  },
-  {
-    name: "Japheth Ambui",
-    role: "Youth Leader",
-    organisation: "Kabila La Vijana",
-    rating: 5,
-    review:
-      "This discussion encouraged honest conversations around mental health while empowering young people with confidence, resilience, and the courage to seek support whenever they need it.",
-  },
-  {
-    name: "Oluwabukola",
-    role: "Participant",
-    organisation: "Purpose Driven Life",
-    rating: 5,
-    review:
-      "This session helped me reflect deeply and untangle the way I approach challenges. It gave me a new perspective for understanding my life and responding to problems with greater purpose, confidence, and clarity.",
-  },
-  {
-    name: "Sharoon Rayes",
-    role: "Participant",
-    organisation: "Purpose Driven Life",
-    rating: 5,
-    review:
-      "I loved the open discussion about living a purposeful life. Whether in marriage, parenthood, education, career, or any other path, the greatest lesson was that true purpose begins with knowing yourself first.",
-  },
-];
 
 const countries = [
   { name: "Pakistan", x: 68, y: 51 },
@@ -466,83 +431,6 @@ const Impact = () => {
             </div>
           </div>
         )}
-
-        {/* TESTIMONIALS */}
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-14 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-500">
-              Voices & Experiences
-            </p>
-
-            <h3 className="mt-3 text-3xl font-bold md:text-4xl">
-              What People Say
-            </h3>
-
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-              Reflections from people who have taken part in our initiatives
-              and activities.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            {impactTestimonials.map((testimonial) => (
-              <article
-                key={testimonial.name}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card p-7 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl md:p-9"
-              >
-                <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-500/5 blur-3xl transition-all duration-500 group-hover:bg-cyan-500/10" />
-
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-500">
-                    <Quote className="h-5 w-5" />
-                  </div>
-
-                  <div className="flex items-center gap-1">
-                    {Array.from({ length: testimonial.rating }).map(
-                      (_, index) => (
-                        <Star
-                          key={index}
-                          className="h-4 w-4 fill-amber-400 text-amber-400"
-                        />
-                      )
-                    )}
-                  </div>
-                </div>
-
-                <p className="relative z-10 my-7 flex-1 text-base leading-8 text-foreground/75 md:text-[17px]">
-                  “{testimonial.review}”
-                </p>
-
-                <div className="relative z-10 flex items-center justify-between gap-4 border-t border-border/70 pt-5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-cyan-500/20 bg-cyan-500/10 text-sm font-bold text-cyan-600 dark:text-cyan-300">
-                      {testimonial.name
-                        .split(" ")
-                        .map((part) => part[0])
-                        .join("")
-                        .slice(0, 2)
-                        .toUpperCase()}
-                    </div>
-
-                    <div className="min-w-0">
-                      <h4 className="truncate font-bold">
-                        {testimonial.name}
-                      </h4>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {testimonial.role}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs text-cyan-600 dark:text-cyan-400">
-                        {testimonial.organisation}
-                      </p>
-                    </div>
-                  </div>
-
-                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan-500" />
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
