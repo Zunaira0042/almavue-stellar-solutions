@@ -11,7 +11,7 @@ const Navigation = () => {
     { href: "#home", label: "Home" },
     { href: "#about", label: "About" },
     { href: "#projects", label: "Projects" },
-    { href: "#solutions", label:"Testimonials" },
+    { href: "#testimonials", label: "Testimonials" },
     { href: "#impact", label: "Impact" },
     // Removed Insights
     { href: "#contact", label: "Contact" },

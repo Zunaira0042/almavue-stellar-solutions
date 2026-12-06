@@ -5,6 +5,7 @@ import {
   ExternalLink,
   Quote,
   Star,
+  Play,
 } from "lucide-react";
 
 import {
@@ -55,46 +56,17 @@ const testimonials: Testimonial[] = [
     video: "https://www.linkedin.com/feed/update/urn:li:activity:7475486978520821760/",
   },
   {
-    name: "praise",
+    name: "Praise Samson",
     role: "CEO",
-    organisation: "Mind And Body",
+    organisation: "Mind & Body Matters",
     rating: 5,
     review:
-      "I truly appreciate the time, thoughts, efforts, perspective and the psychologists you brought to make this conversation happen. Your contributions helped us move beyond simply talking about mental health to exploring the real experiences and challenges young people navigate. Thank you for lending your voice and platform as well to a conversation that matters and for being part of the beginning of this initiative. It was a pleasure having you with us, and I hope we have opportunities to collaborate again.",
+      "Thank you for the time, perspective, and psychologists you brought to make this conversation happen. You helped move beyond general awareness to the real experiences and challenges young people navigate.",
     photo: praisePhoto,
     link: "https://www.linkedin.com/in/praise-samson-259a5626a/",
     video: "https://www.linkedin.com/feed/update/urn:li:activity:7526923758998102016/",
   },
- 
 ];
-
-const getYouTubeEmbedUrl = (url: string): string | undefined => {
-  try {
-    const parsedUrl = new URL(url);
-    const host = parsedUrl.hostname.replace(/^www\./, "");
-    let videoId: string | undefined;
-
-    if (host === "youtu.be") {
-      videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
-    } else if (
-      host === "youtube.com" ||
-      host === "m.youtube.com"
-    ) {
-      if (parsedUrl.pathname === "/watch") {
-        videoId = parsedUrl.searchParams.get("v") ?? undefined;
-      } else {
-        const segments = parsedUrl.pathname.split("/").filter(Boolean);
-        videoId = segments[segments.length - 1];
-      }
-    }
-
-    return videoId
-      ? `https://www.youtube-nocookie.com/embed/${videoId}`
-      : undefined;
-  } catch {
-    return undefined;
-  }
-};
 
 const Testimonials = () => {
   const [api, setApi] = useState<CarouselApi>();
@@ -117,10 +89,11 @@ const Testimonials = () => {
       className="bg-background py-20 md:py-24 overflow-hidden"
     >
       <div className="container mx-auto px-4">
+
         {/* Section Heading */}
         <div className="mb-12 text-center md:mb-14">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-            Voices &amp; Experiences
+            Voices & Experiences
           </p>
 
           <h2 className="text-3xl font-bold text-foreground md:text-4xl">
@@ -150,108 +123,105 @@ const Testimonials = () => {
             aria-label="Almavue testimonials"
           >
             <CarouselContent className="items-stretch">
-              {testimonials.map((testimonial, index) => {
-                const videoUrl = testimonial.video
-                  ? getYouTubeEmbedUrl(testimonial.video)
-                  : undefined;
+              {testimonials.map((testimonial, index) => (
+                <CarouselItem
+                  key={`${testimonial.name}-${index}`}
+                  className="basis-full sm:basis-1/2 xl:basis-1/3"
+                >
+                  <article className="flex h-full min-h-[390px] flex-col rounded-xl border border-border/70 bg-card p-6 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg md:p-7">
 
-                return (
-                  <CarouselItem
-                    key={`${testimonial.name}-${index}`}
-                    className="basis-full sm:basis-1/2 xl:basis-1/3"
-                  >
-                    <article className="flex h-full min-h-[390px] flex-col rounded-xl border border-border/70 bg-card p-6 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg md:p-7">
-                      {/* Quote and Rating */}
-                      <div className="mb-5 flex items-center justify-between">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
-                          <Quote className="h-5 w-5" />
-                        </span>
+                    {/* Quote and Rating */}
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                        <Quote className="h-5 w-5" />
+                      </span>
 
-                        <div
-                          className="flex items-center gap-1"
-                          aria-label={`${testimonial.rating} out of 5 stars`}
-                        >
-                          {Array.from(
-                            { length: testimonial.rating },
-                            (_, i) => (
-                              <Star
-                                key={i}
-                                className="h-4 w-4 fill-accent text-accent"
-                              />
-                            )
+                      <div
+                        className="flex items-center gap-1"
+                        aria-label={`${testimonial.rating} out of 5 stars`}
+                      >
+                        {Array.from(
+                          { length: testimonial.rating },
+                          (_, i) => (
+                            <Star
+                              key={i}
+                              className="h-4 w-4 fill-accent text-accent"
+                            />
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Review */}
+                    <p className="flex-1 text-sm leading-7 text-foreground/80 md:text-base line-clamp-5">
+                      “{testimonial.review}”
+                    </p>
+
+                    {/* Person Details */}
+                    <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-5">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border bg-accent/10">
+                          {testimonial.photo ? (
+                            <img
+                              src={testimonial.photo}
+                              alt={testimonial.name}
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center font-semibold text-accent">
+                              {testimonial.name.charAt(0)}
+                            </div>
                           )}
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="truncate font-semibold text-foreground">
+                            {testimonial.name}
+                          </h3>
+
+                          <p className="mt-0.5 text-xs text-muted-foreground">
+                            {testimonial.role}
+                          </p>
+
+                          <p className="truncate text-xs text-muted-foreground">
+                            {testimonial.organisation}
+                          </p>
                         </div>
                       </div>
 
-                      {/* Optional Video */}
-                      {videoUrl && (
-                        <div className="mb-5 aspect-video overflow-hidden rounded-lg bg-muted">
-                          <iframe
-                            src={videoUrl}
-                            title={`${testimonial.name} testimonial video`}
-                            className="h-full w-full"
-                            loading="lazy"
-                            allowFullScreen
-                            referrerPolicy="strict-origin-when-cross-origin"
-                          />
-                        </div>
-                      )}
+                      {/* Video and Profile Links */}
+                      <div className="flex shrink-0 items-center gap-2">
+                        {testimonial.video && (
+                          <a
+                            href={testimonial.video}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Watch ${testimonial.name}'s video`}
+                            title="Watch Video"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                          >
+                            <Play className="h-4 w-4" />
+                          </a>
+                        )}
 
-                      {/* Review */}
-                      <p className="flex-1 text-sm leading-7 text-foreground/80 md:text-base">
-                        “{testimonial.review}”
-                      </p>
-
-                      {/* Person Details */}
-                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-5">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border bg-accent/10">
-                            {testimonial.photo ? (
-                              <img
-                                src={testimonial.photo}
-                                alt={testimonial.name}
-                                className="h-full w-full object-cover"
-                                loading="lazy"
-                              />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center font-semibold text-accent">
-                                {testimonial.name.charAt(0)}
-                              </div>
-                            )}
-                          </div>
-
-                          <div className="min-w-0">
-                            <h3 className="truncate font-semibold text-foreground">
-                              {testimonial.name}
-                            </h3>
-
-                            <p className="mt-0.5 text-xs text-muted-foreground">
-                              {testimonial.role}
-                            </p>
-
-                            <p className="truncate text-xs text-muted-foreground">
-                              {testimonial.organisation}
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Optional External Link */}
                         {testimonial.link && (
                           <a
                             href={testimonial.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label={`Visit ${testimonial.name}'s link`}
-                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                            aria-label={`Visit ${testimonial.name}'s profile`}
+                            title="LinkedIn Profile"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent"
                           >
                             <ExternalLink className="h-4 w-4" />
                           </a>
                         )}
                       </div>
-                    </article>
-                  </CarouselItem>
-                );
-              })}
+                    </div>
+                  </article>
+                </CarouselItem>
+              ))}
             </CarouselContent>
 
             <CarouselPrevious
