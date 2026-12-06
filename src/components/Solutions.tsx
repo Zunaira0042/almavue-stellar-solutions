@@ -1,4 +1,11 @@
-import { ArrowUpRight, ExternalLink, Linkedin, Quote, Star } from "lucide-react";
+
+import { useEffect, useState } from "react";
+
+import {
+  ExternalLink,
+  Quote,
+  Star,
+} from "lucide-react";
 
 import {
   Carousel,
@@ -6,18 +13,71 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
-import { impactTestimonials } from "@/components/Impact";
 
-type Testimonial = (typeof impactTestimonials)[number];
+import trecyPhoto from "@/assets/testimonials/trecy-ingutia.jpg";
+import japhethPhoto from "@/assets/testimonials/japheth-ambui.jpg";
+import oluPhoto from "@/assets/testimonials/oluwabukola.jpg";
+import sharoonPhoto from "@/assets/testimonials/sharoon-rayes.jpg";
 
-const getExistingUrl = (testimonial: Testimonial): string | undefined => {
-  if ("url" in testimonial && typeof testimonial.url === "string") {
-    return testimonial.url;
-  }
-
-  return undefined;
+type Testimonial = {
+  name: string;
+  role: string;
+  organisation: string;
+  rating: number;
+  review: string;
+  photo?: string;
+  link?: string;
+  video?: string;
 };
+
+const testimonials: Testimonial[] = [
+  {
+    name: "Trecy Ingutia",
+    role: "Project Manager",
+    organisation: "Kabila La Vijana",
+    rating: 5,
+    review:
+      "Almavue created a meaningful space where young people felt heard, supported, and inspired. The conversations brought hope, strengthened resilience, and encouraged us to continue building safe spaces where youth can openly discuss mental health.",
+    photo: trecyPhoto,
+    link: "",
+    video: "",
+  },
+  {
+    name: "Japheth Ambui",
+    role: "President",
+    organisation: "Kabila La Vijana",
+    rating: 5,
+    review:
+      "This discussion encouraged honest conversations around mental health while empowering young people with confidence, resilience, and the courage to seek support whenever they need it.",
+    photo: japhethPhoto,
+    link: "",
+    video: "",
+  },
+  {
+    name: "Oluwabukola",
+    role: "Participant",
+    organisation: "Purpose Driven Life",
+    rating: 5,
+    review:
+      "This session helped me reflect deeply and untangle the way I approach challenges. It gave me a new perspective for understanding my life and responding to problems with greater purpose, confidence, and clarity.",
+    photo: oluPhoto,
+    link: "",
+    video: "",
+  },
+  {
+    name: "Sharoon Rayes",
+    role: "Participant",
+    organisation: "Purpose Driven Life",
+    rating: 5,
+    review:
+      "I loved the open discussion about living a purposeful life. Whether in marriage, parenthood, education, career, or any other path, the greatest lesson was that true purpose begins with knowing yourself first.",
+    photo: sharoonPhoto,
+    link: "",
+    video: "",
+  },
+];
 
 const getYouTubeEmbedUrl = (url: string): string | undefined => {
   try {
@@ -27,7 +87,10 @@ const getYouTubeEmbedUrl = (url: string): string | undefined => {
 
     if (host === "youtu.be") {
       videoId = parsedUrl.pathname.split("/").filter(Boolean)[0];
-    } else if (host === "youtube.com" || host === "m.youtube.com") {
+    } else if (
+      host === "youtube.com" ||
+      host === "m.youtube.com"
+    ) {
       if (parsedUrl.pathname === "/watch") {
         videoId = parsedUrl.searchParams.get("v") ?? undefined;
       } else {
@@ -36,138 +99,191 @@ const getYouTubeEmbedUrl = (url: string): string | undefined => {
       }
     }
 
-    return videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : undefined;
+    return videoId
+      ? `https://www.youtube-nocookie.com/embed/${videoId}`
+      : undefined;
   } catch {
     return undefined;
   }
 };
 
-const isLinkedInUrl = (url: string): boolean => {
-  try {
-    return new URL(url).hostname.toLowerCase().endsWith("linkedin.com");
-  } catch {
-    return false;
-  }
-};
+const Testimonials = () => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [isPaused, setIsPaused] = useState(false);
 
-const Testimonials = () => (
-  <section id="solutions" className="bg-background py-20 md:py-24">
-    <div className="container mx-auto px-4">
-      <div className="mb-12 text-center md:mb-14">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-          Voices &amp; Experiences
-        </p>
-        <h2 className="text-3xl font-bold text-foreground md:text-4xl">
-          Testimonials
-        </h2>
-      </div>
+  // Automatically move to the next testimonial every 5 seconds.
+  useEffect(() => {
+    if (!api || isPaused || testimonials.length < 2) return;
 
-      <Carousel
-        opts={{ align: "start", loop: impactTestimonials.length > 1 }}
-        className="mx-auto max-w-7xl px-10 md:px-12"
-        aria-label="Almavue testimonials"
-      >
-        <CarouselContent className="items-stretch">
-          {impactTestimonials.map((testimonial) => {
-            const url = getExistingUrl(testimonial);
-            const youtubeEmbedUrl = url ? getYouTubeEmbedUrl(url) : undefined;
-            const linkedIn = url ? isLinkedInUrl(url) : false;
+    const interval = window.setInterval(() => {
+      api.scrollNext();
+    }, 5000);
 
-            return (
-              <CarouselItem
-                key={`${testimonial.name}-${testimonial.organisation}`}
-                className="basis-full sm:basis-1/2 xl:basis-1/3"
-              >
-                <article className="flex h-full min-h-[360px] flex-col overflow-hidden rounded-md border border-border/70 bg-card p-6 shadow-sm transition-colors duration-300 hover:border-accent/40 md:p-7">
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-md bg-accent/10 text-accent">
-                      <Quote className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div
-                      className="flex items-center gap-1"
-                      aria-label={`${testimonial.rating} out of 5 stars`}
-                    >
-                      {Array.from({ length: testimonial.rating }).map((_, index) => (
-                        <Star
-                          key={index}
-                          className="h-4 w-4 fill-accent text-accent"
-                          aria-hidden="true"
-                        />
-                      ))}
-                    </div>
-                  </div>
+    return () => window.clearInterval(interval);
+  }, [api, isPaused]);
 
-                  {youtubeEmbedUrl && (
-                    <div className="mb-5 aspect-video overflow-hidden rounded-md bg-muted">
-                      <iframe
-                        src={youtubeEmbedUrl}
-                        title={`${testimonial.name} testimonial video`}
-                        className="h-full w-full"
-                        loading="lazy"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                      />
-                    </div>
-                  )}
+  return (
+    <section
+      id="testimonials"
+      className="bg-background py-20 md:py-24 overflow-hidden"
+    >
+      <div className="container mx-auto px-4">
+        {/* Section Heading */}
+        <div className="mb-12 text-center md:mb-14">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-accent">
+            Voices &amp; Experiences
+          </p>
 
-                  <p className="flex-1 text-sm leading-7 text-foreground/80 md:text-base">
-                    {testimonial.review}
-                  </p>
+          <h2 className="text-3xl font-bold text-foreground md:text-4xl">
+            Stories That Matter
+          </h2>
 
-                  <div className="mt-6 flex items-end justify-between gap-4 border-t border-border/70 pt-5">
-                    <div className="min-w-0">
-                      <h3 className="truncate font-semibold text-foreground">
-                        {testimonial.name}
-                      </h3>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {testimonial.role}
-                      </p>
-                      <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                        {testimonial.organisation}
-                      </p>
-                    </div>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground leading-relaxed">
+            Real reflections from people who have experienced our
+            conversations, initiatives, and community activities.
+          </p>
+        </div>
 
-                    {url && !youtubeEmbedUrl && (
-                      <a
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        aria-label={`Open ${testimonial.name}'s ${linkedIn ? "LinkedIn" : "original"} content in a new tab`}
-                      >
-                        {linkedIn ? (
-                          <Linkedin className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        )}
-                        <span className="hidden sm:inline">
-                          {linkedIn ? "LinkedIn" : "View original"}
+        {/* Auto-Rotating Testimonials */}
+        <div
+          className="relative mx-auto max-w-7xl px-9 md:px-12"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <Carousel
+            setApi={setApi}
+            opts={{
+              align: "start",
+              loop: true,
+              duration: 35,
+            }}
+            className="w-full"
+            aria-label="Almavue testimonials"
+          >
+            <CarouselContent className="items-stretch">
+              {testimonials.map((testimonial, index) => {
+                const videoUrl = testimonial.video
+                  ? getYouTubeEmbedUrl(testimonial.video)
+                  : undefined;
+
+                return (
+                  <CarouselItem
+                    key={`${testimonial.name}-${index}`}
+                    className="basis-full sm:basis-1/2 xl:basis-1/3"
+                  >
+                    <article className="flex h-full min-h-[390px] flex-col rounded-xl border border-border/70 bg-card p-6 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg md:p-7">
+                      {/* Quote and Rating */}
+                      <div className="mb-5 flex items-center justify-between">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10 text-accent">
+                          <Quote className="h-5 w-5" />
                         </span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              </CarouselItem>
-            );
-          })}
-        </CarouselContent>
-        {impactTestimonials.length > 1 && (
-          <>
+
+                        <div
+                          className="flex items-center gap-1"
+                          aria-label={`${testimonial.rating} out of 5 stars`}
+                        >
+                          {Array.from(
+                            { length: testimonial.rating },
+                            (_, i) => (
+                              <Star
+                                key={i}
+                                className="h-4 w-4 fill-accent text-accent"
+                              />
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Optional Video */}
+                      {videoUrl && (
+                        <div className="mb-5 aspect-video overflow-hidden rounded-lg bg-muted">
+                          <iframe
+                            src={videoUrl}
+                            title={`${testimonial.name} testimonial video`}
+                            className="h-full w-full"
+                            loading="lazy"
+                            allowFullScreen
+                            referrerPolicy="strict-origin-when-cross-origin"
+                          />
+                        </div>
+                      )}
+
+                      {/* Review */}
+                      <p className="flex-1 text-sm leading-7 text-foreground/80 md:text-base">
+                        “{testimonial.review}”
+                      </p>
+
+                      {/* Person Details */}
+                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/70 pt-5">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-full border border-border bg-accent/10">
+                            {testimonial.photo ? (
+                              <img
+                                src={testimonial.photo}
+                                alt={testimonial.name}
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center font-semibold text-accent">
+                                {testimonial.name.charAt(0)}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="min-w-0">
+                            <h3 className="truncate font-semibold text-foreground">
+                              {testimonial.name}
+                            </h3>
+
+                            <p className="mt-0.5 text-xs text-muted-foreground">
+                              {testimonial.role}
+                            </p>
+
+                            <p className="truncate text-xs text-muted-foreground">
+                              {testimonial.organisation}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Optional External Link */}
+                        {testimonial.link && (
+                          <a
+                            href={testimonial.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Visit ${testimonial.name}'s link`}
+                            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-accent hover:bg-accent/10 hover:text-accent"
+                          >
+                            <ExternalLink className="h-4 w-4" />
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+
             <CarouselPrevious
               aria-label="Previous testimonials"
               className="left-0 border-border bg-background text-foreground hover:bg-muted"
             />
+
             <CarouselNext
               aria-label="Next testimonials"
               className="right-0 border-border bg-background text-foreground hover:bg-muted"
             />
-          </>
-        )}
-      </Carousel>
-    </div>
-  </section>
-);
+          </Carousel>
+        </div>
+
+        {/* Closing Statement */}
+        <p className="mt-12 text-center text-sm text-muted-foreground">
+          Every voice represents an experience worth sharing.
+        </p>
+      </div>
+    </section>
+  );
+};
 
 export default Testimonials;
